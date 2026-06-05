@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>ура дршка</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Inter', sans-serif;
+      background: #fdf8f0;
+      color: #3d3028;
+      padding: 60px 20px 80px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Шапка */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header-emoji {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .header-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #a0917f;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #8b5e3c;
+      margin-bottom: 8px;
+    }
+
+    .header-sub {
+      font-size: 16px;
+      color: #a0917f;
+    }
+
+    /* Карточка подкола */
+    .roast-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 24px rgba(139,94,60,0.06);
+      border: 1px solid #ede5d8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .roast-text {
+      flex: 2;
+    }
+
+    .roast-text p {
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+
+    .highlight {
+      background: #f2e8e0;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      color: #ac6e48;
+    }
+
+    .roast-photo {
+      flex: 1;
+      text-align: center;
+    }
+
+    .roast-photo img {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e8ddd2;
+      cursor: pointer;
+      border: 3px solid #d4a853;
+    }
+
+    /* Секция с фотографиями (сетка 2x2) */
+    .photos-section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #8b5e3c;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .photo-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border: 1px solid #ede5d8;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 10px;
+      text-align: center;
+      font-size: 13px;
+      color: #a0917f;
+      background: white;
+    }
+
+    /* Секция с пожеланиями (все видны сразу) */
+    .wishes-section {
+      margin-bottom: 40px;
+    }
+
+    .wish-item {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+      border-left: 5px solid #d4a853;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .wish-author {
+      font-weight: 700;
+      color: #8b5e3c;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .wish-text {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #3d3028;
+    }
+
+    /* Форма добавления пожелания */
+    .add-wish {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 20px;
+      border: 1px solid #ede5d8;
+    }
+
+    .add-wish-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .add-wish select, .add-wish input {
+      padding: 12px 14px;
+      border-radius: 30px;
+      border: 1px solid #ede5d8;
+      background: white;
+      font-family: inherit;
+      font-size: 14px;
+      flex: 1;
+    }
+
+    .add-wish button {
+      background: #8b5e3c;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      font-size: 15px;
+    }
+.add-wish button:active {
+      transform: scale(0.97);
+    }
+
+    /* Кнопка сюрприза */
+    .surprise-btn {
+      background: #d4a853;
+      color: #3d3028;
+      border: none;
+      padding: 16px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 16px;
+      width: 100%;
+      cursor: pointer;
+      margin: 20px 0;
+    }
+
+    .joke-box {
+      background: #f7efe8;
+      padding: 14px 20px;
+      border-radius: 60px;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 20px;
+      border-top: 1px solid #ede5d8;
+      color: #a0917f;
+      font-size: 12px;
+    }
+
+    @media (max-width: 550px) {
+      body { padding: 40px 16px 60px; }
+      h1 { font-size: 28px; }
+      .photo-grid { gap: 10px; }
+      .photo-card img { height: 140px; }
+      .roast-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <span class="header-emoji">🎂</span>
+    <div class="header-eyebrow">эх старость не радость</div>
+    <h1>Лилечка Геннадьевна,<br>с днем рождения!!</h1>
+    <div class="header-sub">Тёплые (по возможности) слова от самых близких людей ♥️</div>
+  </div>
+
+  <!-- Шуточный блок -->
+  <div class="roast-card">
+    <div class="roast-text">
+      <p> <strong>Лично я желаю</strong></p>
+      <p>💌 ЗДОРОВОЙ СПИНЫ</p>
+      <p>💌 разбогатеть НЕИМОВЕРНО и жить припиваюче и со мной делиться чут чут сколько ж ждать можно</p>
+      <p>💌 живите кайфуйте отдыхайте работайте путешествуйте</p>
+      <p>💌 самое главное помнить что возраст всего лишь число, а числа можно поделить (я это сама придумала честно)</p>
+      <p style="margin-top: 12px; font-style: italic;">— полиночка :) —</p>
+    </div>
+    <div class="roast-photo">
+      <img id="mainPhoto" src="https://sun9-43.userapi.com/s/v1/ig2/3SGDZqDf9IfwTEKXPyMbUEn7eNLdWO6snb2hKF3dCKEFcZw3XUiRSNim3Gp1XSunIjRE7wBGD2OmvHZ8NmxbHIIP.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=BDRAYSJY_OOdOBK_BTW4hNS7zza7wtnEQKyH1B0r5PU&cs=2560x0" alt="фото">
+    </div>
+  </div>
+
+  <!-- Фотографии (сетка 2x2, не надо листать) -->
+  <div class="photos-section">
+    <div class="section-title">📸 немного воспоминаний</div>
+    <div class="photo-grid" id="photoGrid">
+      <div class="photo-card">
+        <img src="https://sun9-26.userapi.com/s/v1/ig2/V2mPKmLY4I2K2Xbo9a36PfCskaHPBOcjXmaCCUyw_mLc1RHArHjkIvC4zcolctzvmeBZsrcy3MVAzaHe5c7aj4RD.jpg?quality=96&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1100x825&from=bu&cs=1100x0" alt="фото1">
+        <div class="photo-caption">молодая радостная студенточка</div>
+      </div>
+      <div class="photo-card">
+        <img src="https://sun9-22.userapi.com/s/v1/ig2/r6UTwlFmx40hp_EDkmySCIpkvH9zZf4P6Z9QoELsTHetEN5jhUlAfnZucpR2GqOrCmHRbGmjPRHjvaeb7Dj6sxTN.jpg?quality=96&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080&from=bu&cs=1440x0" alt="фото2">
+        <div class="photo-caption">уже не студенточка, но все равно радостная</div>
+      </div>
+      <div class="photo-card">
+        <img src="https://sun9-40.userapi.com/s/v1/ig2/Tdy1TUu1YkwpAZG9trMy1cR7DYLlKFnabiOdL9qeajYtfrh8Wl_abCjVm56Fum--c11DyoumQzZaZuFy_bGUzT7T.jpg?quality=96&as=32x57,48x85,72x128,108x192,160x284,240x427,360x640,480x853,540x960,640x1138,720x1280,1080x1920,1215x2160&from=bu&cs=1215x0" alt="фото3">
+        <div class="photo-caption">горная душа</div>
+      </div>
+      <div class="photo-card">
+        <img src="https://sun9-31.userapi.com/s/v1/ig2/wbS3G7YZqoqwHYjXWu8KYkBZLRbpkqD2gOoxc9acP4Q9_Gl548n9hJA9Nh5V8ol78EBPhcu0RDIImdkWnJhhVEcU.jpg?quality=96&as=32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,604x403&from=bu&cs=604x0" alt="фото4">
+        <div class="photo-caption">завтрак обед ужин</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Пожелания от родных (все видны сразу, скроллятся) -->
+  <div class="wishes-section">
+    <div class="section-title">📋 Пожелания от самых самых</div>
+    <div id="wishesList">
+      <div class="wish-item">
+        <div class="wish-author">👨🏻‍🦱 Папа</div>
+        <div class="wish-text">
+Лилечка, поздравляю тебя с днем рождения!
+Пусть твоя жизнь будет чередой невероятных событий и приключений! Желаю счастливых солнечных дней, добрых и отзывчивых друзей, сияющих глаз и отличного настроения!</div>
+      </div>
+      <div class="wish-item">
+        <div class="wish-author">👩🏻‍🦰 Мама</div>
+        <div class="wish-text">Лилечка, любимая наша доча!🥳
+Поздравляем с днём 
+Рождения!!!🤩
+Пусть исполняются мечты,
+Живи легко, живи красиво.
+И, не смотря на все понты,
+Успешной будь и будь счастливой!
+Имей достаток и любовь,
+Стремления, цели и желания.
+И добивайся своего,
+Пуская в ход очарование!😘
+❤</div>
+      </div>
+      <div class="wish-item">
+        <div class="wish-author">👵🏻 Бабушка</div>
+        <div class="wish-text">Желаю счастья, здоровья, везения и ОГРОМНОГО семейного счастья👨🏻‍👩🏼‍👧🏻‍👦🏼</div>
+      </div>
+      <div class="wish-item">
+        <div class="wish-author">👩🏻‍🦱 Тетя Лиля</div>
+        <div class="wish-text">Лилечка, с днём рождения! Главное — здоровья, чтобы с твоей неугомнонной энергией путешествовать и по горам, и по морям. Желаю рядом только добрых и понимающих людей, чтобы желания совпадали с возможностями, а ты не упустила ни одного шанса. Пусть трудности преодолеваются легко, в личной жизни — счастье и взаимопонимание. Всё складывается, как ты захочешь, мечты сбываются. Ты отзывчивая, добрая, любимая. Я тебя очень люблю и поздравляю!💗</div>
+      </div>
+      <div class="wish-item">
+<div class="wish-author">🧑🏻 Дядя Миша</div>
+        <div class="wish-text">Родная моя, Лилька.
+Поздравляю тебя с Днём Рождения. Естественно желаю здоровья, благополучия и везения. А так как любовь всей своей жизни ты уже нашла и крепко держишь её (его😆😆😆) рядом с собой, то.......
+желаю тебе, чтоб жители нашей страны очень хотели выучить английский язык и в огромном количестве обращались к самому красивому, искромётному и восхитительному преподавателю Бибаевой Л. Г. (не забывая, конечно, про оплату) 🌹🌹🌹</div>
+      </div>
+      <div class="wish-item">
+<div class="wish-author">👩🏻 Надя</div>
+        <div class="wish-text">Хочу поздравить нашу шикарную, невероятную, прекрасную, умопомрачительную девушку !
+Пожелать ей самых прилежных учеников, которые будут в совершенстве знать английский и платить ей много-много деняк, здоровых и счастливых отношений, в которых ей будет комфортно и радостно, здоровья конечно же, чтоб спина не болела, суставы не беспокоили, колени не хрустели. Дорогая Лиля оставайся всегда такой красивой, жизнерадостной, весёлой, любящей, п о т р я с а ю щ е й!
+с Днём Рождения💋💋❤️</div>
+      </div>
+      <div class="wish-item">
+<div class="wish-author">🐈‍⬛ Тецу</div>
+        <div class="wish-text">мяу мяу мяу мяу</div>
+    </div>
+
+  <!-- Кнопка сюрприза -->
+  <button class="surprise-btn" id="surpriseBtn">🎁 тык 🎁</button>
+  <div id="surpriseMsg"></div>
+
+  <footer>я старалась и задолбалась это делать 💗<br>спасибо за внимание</footer>
+
+</div>
+
+<script>
+
+  // СЮРПРИЗ (случайная шутка)
+  const jokes = [
+    "🎂 31 — это как 18, только с болью в спине! 🧦",
+    "🧓🏻 Еще немного и пенсия",
+    "🎈 Не грусти, ты выглядишь на 25 (почти) 🤫"
+  ];
+  const surpriseBtn = document.getElementById('surpriseBtn');
+  const surpriseMsg = document.getElementById('surpriseMsg');
+
+  surpriseBtn.onclick = function() {
+    const joke = jokes[Math.floor(Math.random() * jokes.length)];
+    surpriseMsg.innerHTML = '<div class="joke-box">✨ ' + joke + ' ✨</div>';
+    setTimeout(function() {
+      surpriseMsg.innerHTML = "";
+    }, 4000);
+  };
+
+  
+</script>
+</body>
+</html>
